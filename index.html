@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Secret Box — Mystery Drop</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Intro / landing -->
+  <header class="nav">
+    <div class="brand">Secret Box</div>
+    <button id="homeBtn" class="homeBtn">Home</button>
+  </header>
+
+  <main>
+    <section id="intro" class="card introCard">
+      <h1>Secret Box</h1>
+      <p class="hint">Enter your name to start the mystery drop</p>
+      <div class="row">
+        <input id="playerName" type="text" placeholder="Your name..." autocomplete="off" />
+        <button id="startBtn" class="btn pink">Start</button>
+      </div>
+      <small class="muted">* Each browser can claim once — claimed items cannot be re-drawn on this browser.</small>
+    </section>
+
+    <section id="mainArea" class="card hidden">
+      <div class="top-left">
+        <div id="playerLabel">Player: <span id="playerText"></span></div>
+        <div id="remainingText">Items remaining for you: <span id="remainingCount"></span></div>
+        <div class="badge">11 Items · 1 Secret</div>
+      </div>
+
+      <div class="boxArea">
+        <div id="assetWrap" class="assetWrap">
+          <video id="assetVideo" class="assetVideo" playsinline muted loop></video>
+        </div>
+
+        <div class="controls">
+          <button id="shuffleBtn" class="btn">Shuffle</button>
+          <button id="claimBtn" class="btn disabled">Claim</button>
+        </div>
+
+        <div id="resultText" class="resultText"></div>
+      </div>
+    </section>
+
+    <section id="landing" class="card hidden landingCard">
+      <h2>Upcycle factory</h2>
+      <video id="factoryVideo" src="factory.mp4" playsinline autoplay loop muted class="factoryVid"></video>
+      <p class="about">
+        The Secret Upcycle Box was founded to address Thailand's critical challenge of textile and discarded furniture waste...
+      </p>
+      <button id="backToGame" class="btn pink">Back to Game</button>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modalBody">
+      <div id="modalMsg">Success!</div>
+      <button id="modalClose" class="btn pink">Close</button>
+    </div>
+  </div>
+
+  <audio id="sfxShuffle" src="shuffle-sfx.mp3" preload="auto"></audio>
+  <audio id="sfxClaim" src="claim-sfx.mp3" preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
